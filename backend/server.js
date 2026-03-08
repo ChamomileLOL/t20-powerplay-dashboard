@@ -17,7 +17,7 @@ require('dotenv').config();
 
 // 1. Initialize Express and HTTP Server
 const app = express();
-app.use(cors());
+app.use(cors({ origin: "*" }));
 app.use(express.json()); // To parse incoming JSON payloads
 
 const server = http.createServer(app);
@@ -26,7 +26,7 @@ const server = http.createServer(app);
 // We set up CORS here so our React frontend (which will run on port 3000) is allowed to connect.
 const io = new Server(server, {
   cors: {
-    origin: "http://localhost:3000", 
+    origin: "*", 
     methods: ["GET", "POST"]
   }
 });
