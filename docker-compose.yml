@@ -1,0 +1,26 @@
+version: '3.8'
+
+services:
+  # 1. The Real-Time Node.js Backend
+  backend:
+    build: ./backend
+    container_name: star_sports_api
+    ports:
+      - "5000:5000"
+    environment:
+      # It will read your local .env file or system variables
+      - MONGO_URI=${MONGO_URI}
+      # This points to the exact name of the cache service below
+      - REDIS_HOST=cache
+      - REDIS_PORT=6379
+    depends_on:
+      - cache
+    restart: always
+
+  # 2. The Redis Caching Layer
+  cache:
+    image: redis:alpine
+    container_name: star_sports_redis
+    ports:
+      - "6379:6379"
+    restart: always
