@@ -3,7 +3,7 @@ import { io } from 'socket.io-client';
 import './App.css'; // We'll keep default styles for now
 
 // 1. Establish the WebSocket connection to our Node server
-const socket = io('http://localhost:5000');
+const socket = io('https://star-sports-backend.onrender.com');
 
 function App() {
   const [scoreData, setScoreData] = useState(null);
@@ -11,7 +11,7 @@ function App() {
 
   useEffect(() => {
     // 2. Fetch the initial score when a fan first loads the page
-    fetch('http://localhost:5000/api/score')
+    fetch('https://star-sports-backend.onrender.com/api/score')
       .then((res) => res.json())
       .then((data) => {
         if (data && data.totalRuns !== undefined) {
