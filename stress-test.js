@@ -34,7 +34,8 @@ const runStressTest = async () => {
     };
 
     try {
-      await fetch('http://localhost:5000/api/score/update', {
+      // Change it to this:
+await fetch('https://star-sports-backend.onrender.com/api/score/update', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload)
